@@ -1,7 +1,7 @@
 {
-  "versione": "1.1.0",
+  "versione": "1.2.0",
   "file": "download/WarClanITA-programma.zip",
-  "byte": 6167028,
-  "sha256": "5f14ecb207215bef32bc77319678ec52baef329f2ce1cafa8f23175264a469cd",
-  "novita": "logo del gioco in alto a destra, esempi di cartella per trovare il gioco, aggiornamento automatico del programma"
+  "byte": 6167097,
+  "sha256": "d2b721ffb57b048ff8d36a18e5187cd9e7f62965759c49a257dac08e6b37a9cb",
+  "novita": "promemoria per scegliere la lingua Español al primo avvio del gioco"
 }
