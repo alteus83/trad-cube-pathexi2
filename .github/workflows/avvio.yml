@@ -1,0 +1,28 @@
+name: Compila il programma di avvio
+on:
+  push:
+    paths: ['sorgenti/avvio/**', '.github/workflows/avvio.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  compila:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compila con il compilatore di .NET Framework
+        shell: pwsh
+        run: |
+          $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          New-Item -ItemType Directory -Force programma | Out-Null
+          & $csc /nologo /target:winexe /optimize+ /win32icon:sorgenti\avvio\icona.ico /r:System.Windows.Forms.dll "/out:programma\WarClanITA Traduzione PoE2.exe" sorgenti\avvio\Avvio.cs
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Get-Item "programma\WarClanITA Traduzione PoE2.exe" | Format-List Name, Length
+      - name: Salva l'eseguibile nel progetto
+        shell: pwsh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add programma
+          git diff --cached --quiet
+          if ($LASTEXITCODE -ne 0) { git commit -m "Programma di avvio compilato"; git push }
